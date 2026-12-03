@@ -13,6 +13,11 @@ sys.path.insert(0, AQUI)
 from posts import POSTS
 
 CFG = json.load(open(os.path.join(AQUI, "config.json")))
+try:
+    from fila import carregar
+    POSTS = POSTS + carregar(CFG.get("FILA_CSV", ""), [p["slug"] for p in POSTS])
+except Exception as ex:
+    print("fila:", ex)
 SITE = CFG["SITE_URL"].rstrip("/")
 BRT = timezone(timedelta(hours=-3))
 AGORA = datetime.now(BRT)
@@ -121,9 +126,10 @@ def main():
     for p in pub:
         url = f'{SITE}/caderno/{p["slug"]}/'
         faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in p["faq"])
+        faq = ("<h2>Perguntas frequentes</h2>" + faq) if faq else ""
         corpo = (f'<main><article><a class="meta" href="{SITE}/caderno/">Voltar ao caderno</a><p class="meta"><time datetime="{quando(p).isoformat()}">{fmt_data(p["date"])}</time> · Guilherme Maia</p>'
                  f'<h1>{e(p["title"])}</h1><p class="lead">{e(p["lead"])}</p>{blocos(p["body"])}'
-                 f'<h2>Perguntas frequentes</h2>{faq}'
+                 f'{faq}'
                  f'<div class="cta"><a class="btn" href="{SITE}/#agendar">Agendar uma conversa</a><a class="btn line" href="{SITE}/#diagnostico">Fazer o diagnóstico</a></div>'
                  f'<p class="aviso">Conteúdo educativo, com base na legislação vigente na data de publicação. Regras tributárias podem mudar; confirme com seu advogado ou contador.</p></article></main>')
         ld = {"@context": "https://schema.org", "@graph": [ORG,
