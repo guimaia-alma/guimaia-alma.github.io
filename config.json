@@ -1,6 +1,12 @@
 {
   "SITE_URL": "https://guimaia-alma.github.io",
   "EMAIL": "guilherme.maia@prudentialfranquia.com.br",
-  "REDES": ["https://www.instagram.com/almaelegadofamiliar/", "https://www.youtube.com/@almaelegadofamiliar", "https://www.linkedin.com/company/almaelegadofamiliar", "https://www.facebook.com/profile.php?id=61595618797311"],
+  "REDES": [
+    "https://www.instagram.com/almaelegadofamiliar/",
+    "https://www.youtube.com/@almaelegadofamiliar",
+    "https://www.linkedin.com/company/almaelegadofamiliar",
+    "https://www.facebook.com/profile.php?id=61595618797311"
+  ],
+  "FILA_CSV": "https://docs.google.com/spreadsheets/d/e/2PACX-1vT1IIwmWAD9_U_JchH6D3D9DHbfKq6bmZb62ZljDpmRGPS0DmPeLMg-agzvlbDlRNw_5qfMts4StzSu/pub?output=csv",
   "GOOGLE_VERIFICACAO": "googlec52b01bd19eb1541.html"
 }
