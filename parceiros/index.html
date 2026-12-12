@@ -174,11 +174,10 @@ footer a{text-decoration:none;color:var(--papel)}
 footer nav a{display:block;margin:0 0 6px}
 footer .legal{align-self:end;text-align:right}
 @media (max-width:760px){
-  /* No celular o topo não cabe: some o link da própria página, logo menor */
-  .top{padding:14px 18px}
+  /* No celular: logo em cima, menu embaixo, centrado e com letra menor */
+  .top{padding:12px 18px;flex-direction:column;gap:8px;font-size:11px}
   .top .home img{width:76px}
-  .top nav{gap:16px}
-  .top nav a[aria-current]{display:none}
+  .top nav{gap:16px;justify-content:center;flex-wrap:wrap;text-align:center}
   .letreiro{padding-top:118px}
   .rua{padding-top:48px}
   .pessoa-faixa{padding:40px 0}
