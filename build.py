@@ -74,7 +74,7 @@ blockquote{margin:36px 0;font-style:italic;font-size:30px;line-height:1.22;color
 .lista a{display:block;padding:28px 0;border-top:1px solid #16264d30;text-decoration:none}.lista a:last-child{border-bottom:1px solid #16264d30}
 .lista h2{margin:6px 0 4px}.lista p{margin:0;font-style:italic;color:var(--sepia)}
 footer{background:var(--ink);color:#cfc6b4;padding:44px clamp(18px,4vw,48px);font-family:var(--sans);font-size:12px;line-height:1.7}
-.aviso{font-size:13px;color:var(--sepia);font-family:var(--sans);margin-top:36px}"""
+.aviso{font-size:13px;color:var(--sepia);font-family:var(--sans);margin-top:36px}@media(max-width:760px){header{flex-direction:column;justify-content:center;gap:10px;padding:18px 12px}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;text-align:center}nav a{font-size:10px;margin:0}};color:var(--sepia);font-family:var(--sans);margin-top:36px}"""
 
 def logo_svg(index_html):
     syms = re.findall(r'<symbol id="(?:mark|tag)".*?</symbol>', index_html, re.S)
