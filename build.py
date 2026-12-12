@@ -164,3 +164,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Vitrine Amigos e Parceiros de Alma: copiar parceiros/ para dist/
+if os.path.exists(os.path.join(AQUI, "parceiros")):
+shutil.copytree(os.path.join(AQUI, "parceiros"), os.path.join(DIST, "parceiros"))
