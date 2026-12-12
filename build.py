@@ -93,7 +93,7 @@ def pagina(titulo, descricao, url, corpo, jsonld, defs, logo, og_tipo="website")
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 <style>{CSS}</style></head><body>{defs}
-<header><a href="{SITE}/" aria-label="Alma, página inicial">{logo}</a><nav><a href="{SITE}/caderno/">Caderno</a><a href="{SITE}/#agendar">Agendar</a></nav></header>
+<header><a href="{SITE}/" aria-label="Alma, página inicial">{logo}</a><nav><a href="{SITE}/caderno/">Caderno</a><a href="https://almaseguros.cloud/parceiros/">Amigos e Parceiros</a><a href="https://www.instagram.com/almaelegadofamiliar/" target="_blank" rel="noopener">Instagram</a><a href="https://ig.me/m/almaelegadofamiliar" target="_blank" rel="noopener">Direct</a><a href="{SITE}/#agendar">Agendar</a></nav></header>
 {corpo}
 <footer><p>Alma Corretora de Seguros e Legado Familiar Ltda · CNPJ 64.154.117/0001-02 · Registro SUSEP 252176186<br>Responsável técnico: Guilherme Pinheiro Maia · SUSEP 251175815 · Belo Horizonte, MG · atendimento em todo o Brasil<br>{e(CFG["EMAIL"])} · <a href="https://www.instagram.com/almaelegadofamiliar/">@almaelegadofamiliar</a></p>
 <p>Conteúdo educativo; não constitui recomendação de investimento nem orientação jurídica ou tributária. A aceitação do seguro está sujeita à análise do risco.</p></footer>
