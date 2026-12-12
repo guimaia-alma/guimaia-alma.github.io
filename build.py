@@ -111,7 +111,7 @@ def main():
 
     # Home: o site atual, com links reais para o Caderno (lidos por buscadores)
     home = base.replace('href="#caderno"', f'href="{SITE}/caderno/"')
-    links = "".join(f'<li><a href="{SITE}/caderno/{p["slug"]}/">{e(p["title"])}</a></li>' for p in pub[:10])
+    top5 = ["itcmd-minas-gerais-quanto-custa-transmitir", "quanto-de-protecao-uma-familia-precisa", "holding-familiar-o-que-resolve", "acordo-de-socios-sem-dinheiro", "profissional-liberal-maior-patrimonio"]; por_slug = {p["slug"]: p for p in pub}; links = "".join(f'<li><a href="{SITE}/caderno/{p["slug"]}/">{e(p["title"])}</a></li>' for p in (por_slug[s] for s in top5 if s in por_slug))  # Top 5 da semana na home (temas mais buscados; trocar os slugs aqui)
     home = home.replace('<title>', f'<link rel="canonical" href="{SITE}/"><link rel="alternate" type="application/rss+xml" title="Caderno da Alma" href="{SITE}/feed.xml"><title>', 1)
     home = home.replace('</footer>', f'<nav aria-label="Textos recentes do Caderno" class="recentes"><p>Do caderno:</p><ul>{links}</ul></nav></footer>', 1)
     open(os.path.join(DIST, "index.html"), "w").write(home)
