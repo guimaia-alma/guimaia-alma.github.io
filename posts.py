@@ -361,7 +361,6 @@ dict(slug="quanto-custa-um-seguro-de-vida-de-500-mil-por-mes", date="2026-12-15"
  description="Quanto custa um seguro de vida de 500 mil por mês? Pela tabela vigente, um homem de 35 anos paga R$ 336,38/mês. Veja a tabela por idade e o que define o seu valor.",
  tags=["quanto custa um seguro de vida de 500 mil", "preço seguro de vida", "valor seguro de vida"],
  body=[
-  ("p", "15 de dezembro de 2026 · Guilherme Maia"),
   ("p", "\"Quanto custa um seguro de vida de 500 mil por mês?\" É uma das perguntas mais buscadas por quem está pesquisando proteção. E a resposta, com número de verdade, é esta: pela tabela de prêmios vigente (mar/2026), cobertura básica, seguro temporário de 20 anos, valores sem IOF, um homem de 35 anos, casado, com dois filhos, paga R$ 336,38 por mês por R$ 500 mil de cobertura. Uma mulher de 35 anos, nas mesmas condições, paga R$ 305,48."),
   ("p", "E por idade, para a mesma cobertura de R$ 500 mil:"),
   ("ul", ["30 anos — Homem: R$ 230,23; Mulher: R$ 215,98", "35 anos — Homem: R$ 336,38; Mulher: R$ 305,48", "40 anos — Homem: R$ 507,43; Mulher: R$ 432,58", "45 anos — Homem: R$ 679,36; Mulher: R$ 551,03"]),
@@ -401,7 +400,6 @@ dict(slug="testamento-vital-o-que-e-e-quando-fazer", date="2026-12-15", time="18
  description="Testamento vital não é sobre herança: é sobre deixar registradas as suas vontades para um momento em que você não possa decidir. Entenda.",
  tags=["testamento vital", "diretivas antecipadas de vontade", "testamento"],
  body=[
-  ("p", "15 de dezembro de 2026 · Guilherme Maia"),
   ("p", "Muita gente confunde testamento vital com testamento. São documentos diferentes, que resolvem problemas diferentes — e os dois fazem parte de um planejamento completo."),
   ("p", "O testamento diz para quem vai o seu patrimônio. O testamento vital diz como você quer ser cuidado quando não puder mais dizer isso por conta própria. É um documento sobre você, em vida, no momento mais delicado que existe."),
   ("h2", "O que é testamento vital"),
@@ -442,7 +440,6 @@ dict(slug="holding-familiar-e-reforma-tributaria-o-que-muda", date="2026-12-16",
  description="A reforma tributária está mudando as regras do ITCMD — e isso mexe direto com a holding familiar. Entenda o que muda e o que fazer agora.",
  tags=["holding familiar reforma tributária", "holding familiar", "reforma tributária ITCMD"],
  body=[
-  ("p", "16 de dezembro de 2026 · Guilherme Maia"),
   ("p", "A holding familiar virou palavra da moda no planejamento sucessório. E, com a reforma tributária em andamento, a pergunta que mais ouvimos mudou: \"a holding ainda vale a pena?\""),
   ("p", "A resposta curta é: depende — e depende mais do que nunca de olhar o conjunto, não só a estrutura. Vamos entender o que está mudando e o que isso significa para a sua família."),
   ("h2", "Primeiro: o que a holding faz — e o que ela não faz"),
@@ -475,7 +472,6 @@ dict(slug="pgbl-ou-vgbl-qual-vale-para-voce", date="2026-12-16", time="09:00",
  description="PGBL ou VGBL: a diferença está na sua declaração de imposto de renda. Entenda qual vale para você — sem complicação e sem pegadinha.",
  tags=["PGBL ou VGBL", "PGBL", "VGBL", "previdência privada"],
  body=[
-  ("p", "16 de dezembro de 2026 · Guilherme Maia"),
   ("p", "PGBL ou VGBL? Se você já pesquisou previdência privada, já se deparou com essas duas siglas — e provavelmente já ouviu alguém dizer que uma é melhor que a outra."),
   ("p", "A verdade é que não existe uma melhor em abstrato. Existe a certa para a sua declaração de imposto de renda. E a diferença entre elas é mais simples do que parece."),
   ("h2", "O que é previdência privada, antes de tudo"),
