@@ -31,7 +31,7 @@ jobs:
                   print('aviso, ancora ausente:', old[:60])
                   return
               s = s.replace(old, new)
-          troca('<div class="foto" role="img" aria-label="Walisson Alves, da W&E Eventos">W</div>', '<div class="foto"><img src="walisson.jpg" alt="Foto de perfil de Walisson Alves, da W&amp;W Eventos, no Instagram" width="150" height="150" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block"></div>')
+          troca('<div class="foto" role="img" aria-label="Walisson Alves, da W&amp;E Eventos">W</div>', '<div class="foto"><img src="walisson.jpg" alt="Foto de perfil de Walisson Alves, da W&amp;W Eventos, no Instagram" width="150" height="150" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block"></div>')
           contato = '<p class="insta"><a href="https://www.instagram.com/wweventoseventos/" target="_blank" rel="noopener">@wweventoseventos no Instagram</a></p>'
           troca(contato, '<p class="contato"><a class="zap" href="https://wa.me/5531999577949" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>\n        ' + contato)
           protege = '<div class="protege"><span class="rotulo">Por que sou amigo e parceiro de Alma</span><p>“Simples, Alma é parceiro, amigo, confiável e transparente com todos.”</p></div>'
@@ -46,7 +46,7 @@ jobs:
           # correcao leve de pontuacao, sem trocar as palavras dele
           troca('“Pq eu acredito em pessoas no potencial delas e preciso estar bem para poder caminhar com elas até outros níveis.”', '“Porque eu acredito em pessoas, no potencial delas, e preciso estar bem para poder caminhar com elas até outros níveis.”', obrigatorio=False)
           troca('estruturas confiáveis e modernas para os nossos clientes', 'estruturas confiáveis e modernas, para os nossos clientes', obrigatorio=False)
-          s = s.replace('W&E EVENTOS', 'W&amp;W EVENTOS')
+          s = s.replace('W&amp;E EVENTOS', 'W&amp;W EVENTOS')
           js = '''<script>
           (function(){
             var meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
