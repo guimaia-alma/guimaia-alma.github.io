@@ -83,7 +83,7 @@ def logo_svg(index_html):
 
 def pagina(titulo, descricao, url, corpo, jsonld, defs, logo, og_tipo="website"):
     return f"""<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR"><head><script async src="https://www.googletagmanager.com/gtag/js?id=G-P33PFHZMDE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-P33PFHZMDE');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(titulo)}</title><meta name="description" content="{e(descricao)}"><link rel="canonical" href="{url}">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta property="og:type" content="{og_tipo}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(descricao)}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="Alma Seguros e Legado Familiar"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="{SITE}/og.jpg">
