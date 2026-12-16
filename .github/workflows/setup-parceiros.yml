@@ -312,7 +312,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- parceiros scripts .github posts.py textos-temp
+          rm -f .github/workflows/atualizar-parceiros.yml && git checkout -- .github/workflows/baixar-imagens-walisson.yml .github/workflows/setup-parceiros.yml && git add -A -- parceiros scripts posts.py textos-temp
           git status --short
           git commit -m "Parceiros: card do Walisson, atualização automática e 5 textos de eventos agendados"
           git push
