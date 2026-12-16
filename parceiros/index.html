@@ -224,16 +224,24 @@ footer .legal{align-self:end;text-align:right}
        <!-- Walisson Alves — primeiro parceiro real -->
       <article class="pessoa-faixa">
         <header class="cabecalho">
-          <div class="foto" role="img" aria-label="Walisson Alves, da W&amp;E Eventos">W</div>
+          <div class="foto"><img src="walisson.jpg" alt="Foto de perfil de Walisson Alves, da W&amp;W Eventos, no Instagram" width="150" height="150" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block"></div>
           <div>
             <h2>Walisson Alves</h2>
             <p class="negocio">W&amp;E Eventos · Montagens de eventos, cenografia e comunicação visual</p>
-            <p class="insta"><a href="https://www.instagram.com/wweventoseventos/" target="_blank" rel="noopener">@wweventoseventos no Instagram</a></p>
+            <p class="contato"><a class="zap" href="https://wa.me/5531999577949" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>
+        <p class="insta"><a href="https://www.instagram.com/wweventoseventos/" target="_blank" rel="noopener">@wweventoseventos no Instagram</a></p>
           </div>
         </header>
-        <p class="proposito">Criar e montar estruturas confiáveis e modernas para os nossos clientes se conectem com o mundo.</p>
-        <div class="protege"><span class="rotulo">Por que tenho um seguro</span><p>“Pq eu acredito em pessoas no potencial delas e preciso estar bem para poder caminhar com elas até outros níveis.”</p></div>
+        <p class="proposito">Criar e montar estruturas confiáveis e modernas, para os nossos clientes se conectem com o mundo.</p>
+        <div class="protege"><span class="rotulo">Por que tenho um seguro</span><p>“Porque eu acredito em pessoas, no potencial delas, e preciso estar bem para poder caminhar com elas até outros níveis.”</p></div>
         <div class="protege"><span class="rotulo">Por que sou amigo e parceiro de Alma</span><p>“Simples, Alma é parceiro, amigo, confiável e transparente com todos.”</p></div>
+        <details class="saber-mais"><summary>Saber mais</summary>
+<p class="rotulo" style="margin-top:18px">Últimas publicações de @wweventoseventos no Instagram</p>
+<div class="posts-ig" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:14px">
+<a href="https://www.instagram.com/wweventoseventos/reel/Dg_RphYtsM4/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><img src="walisson-post1.jpg" alt="Miniatura da publicação de 15 de dezembro de @wweventoseventos" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block"><span style="display:block;margin-top:8px;font-size:.92rem;line-height:1.45">15 de dezembro · Último rack, partiu limpar e embalar — Monte Verde.</span></a>
+<a href="https://www.instagram.com/wweventoseventos/reel/Dg6J4CWteBg/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><img src="walisson-post2.jpg" alt="Miniatura da publicação de 13 de dezembro de @wweventoseventos" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block"><span style="display:block;margin-top:8px;font-size:.92rem;line-height:1.45">13 de dezembro · Final da tarde a caminho da igreja com minha linda esposa.</span></a>
+<a href="https://www.instagram.com/wweventoseventos/reel/DgyIaeltDP9/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><img src="walisson-post3.jpg" alt="Miniatura da publicação de 10 de dezembro de @wweventoseventos" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block"><span style="display:block;margin-top:8px;font-size:.92rem;line-height:1.45">10 de dezembro · Mais uma super produção: festa de confraternização do batalhão de choque de Belo Horizonte.</span></a>
+</div></details>
       </article>
 
       <!--EXEMPLO1-->
@@ -409,5 +417,41 @@ footer .legal{align-self:end;text-align:right}
     <p>Conteúdo educativo; não constitui recomendação de investimento nem orientação jurídica ou tributária. A aceitação do seguro está sujeita à análise do risco.</p>
   </div>
 </footer>
+<script>
+(function(){
+  var meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  function dataFmt(iso){var d=(iso||'').split('-');if(d.length!==3)return '';return parseInt(d[2],10)+' de '+meses[parseInt(d[1],10)-1];}
+  fetch('dados.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(dados){
+    var parceiros=dados.parceiros||{};
+    Object.keys(parceiros).forEach(function(id){
+      var d=parceiros[id];
+      var link=document.querySelector('a[href*="instagram.com/'+d.instagram+'"]');
+      var card=link?link.closest('article'):null;
+      if(!card)return;
+      var foto=card.querySelector('.foto img');
+      if(foto&&d.foto)foto.src=d.foto;
+      var zap=card.querySelector('.zap');
+      if(zap&&d.whatsapp)zap.href='https://wa.me/'+d.whatsapp;
+      var caixa=card.querySelector('.posts-ig');
+      if(caixa&&d.posts&&d.posts.length){
+        caixa.innerHTML='';
+        d.posts.forEach(function(post){
+          var a=document.createElement('a');
+          a.href=post.link;a.target='_blank';a.rel='noopener';
+          a.style.cssText='text-decoration:none;color:inherit';
+          var img=document.createElement('img');
+          img.src=post.miniatura;img.loading='lazy';
+          img.alt='Miniatura de publicação de @'+d.instagram;
+          img.style.cssText='width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block';
+          var span=document.createElement('span');
+          span.style.cssText='display:block;margin-top:8px;font-size:.92rem;line-height:1.45';
+          span.textContent=(dataFmt(post.data)?dataFmt(post.data)+' · ':'')+(post.legenda||'');
+          a.appendChild(img);a.appendChild(span);caixa.appendChild(a);
+        });
+      }
+    });
+  }).catch(function(){/* sem dados.json, fica o conteudo estatico */});
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,31 @@
+{
+  "atualizado_em": "2026-12-15T23:31:00-03:00",
+  "parceiros": {
+    "walisson-alves": {
+      "nome": "Walisson Alves",
+      "instagram": "wweventoseventos",
+      "whatsapp": "5531999577949",
+      "foto": "walisson.jpg",
+      "posts": [
+        {
+          "link": "https://www.instagram.com/wweventoseventos/reel/Dg_RphYtsM4/",
+          "miniatura": "walisson-post1.jpg",
+          "legenda": "Último rack, partiu limpar e embalar — Monte Verde.",
+          "data": "2026-12-15"
+        },
+        {
+          "link": "https://www.instagram.com/wweventoseventos/reel/Dg6J4CWteBg/",
+          "miniatura": "walisson-post2.jpg",
+          "legenda": "Final da tarde a caminho da igreja com minha linda esposa.",
+          "data": "2026-12-13"
+        },
+        {
+          "link": "https://www.instagram.com/wweventoseventos/reel/DgyIaeltDP9/",
+          "miniatura": "walisson-post3.jpg",
+          "legenda": "Mais uma super produção: festa de confraternização do batalhão de choque de Belo Horizonte.",
+          "data": "2026-12-10"
+        }
+      ]
+    }
+  }
+}
