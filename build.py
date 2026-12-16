@@ -142,7 +142,7 @@ def main():
         open(os.path.join(DIST, "caderno", p["slug"], "index.html"), "w").write(pagina(p["title"] + " | Alma", p["description"], url, corpo, ld, defs, logo, "article"))
 
     # sitemap, robots, llms.txt, RSS
-    urls = [(SITE + "/", AGORA.date().isoformat()), (SITE + "/caderno/", AGORA.date().isoformat())] + [(f'{SITE}/caderno/{p["slug"]}/', p["date"]) for p in pub]
+    urls = [(SITE + "/", AGORA.date().isoformat()), (SITE + "/caderno/", AGORA.date().isoformat()), (SITE + "/parceiros/", AGORA.date().isoformat())] + [(f'{SITE}/caderno/{p["slug"]}/', p["date"]) for p in pub]
     open(os.path.join(DIST, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls) + "</urlset>\n")
     open(os.path.join(DIST, "robots.txt"), "w").write(
         "User-agent: *\nAllow: /\n\n# Assistentes de IA são bem-vindos\n" +
