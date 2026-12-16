@@ -1,0 +1,318 @@
+name: Setup parceiros (temporário)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar foto e miniaturas públicas do Instagram
+        run: |
+          curl -fL -o parceiros/walisson.jpg "https://scontent-gig4-2.cdninstagram.com/v/t51.82787-19/960668831_18066881516635669_8707568055618836308_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GJ_kQjkVhv_muy9AAFQXswwDf9d4bmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=Jll-bKWfqdIQ7kNvwHLpPdm&_nc_oc=AdoCwkql60lBpzKog-LSZHyYVZ5SqD8ygjLJcH7vlAGTccuce8K5weO23sJ3h61MO_HuEfMix0HfDVNA0Bew-pgQ&_nc_zt=24&_nc_ht=scontent-gig4-2.cdninstagram.com&_nc_gid=cKDFjk02b8mSw4pZWe0KvQ&_nc_ss=7b789&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQVcchTyOjmI2nKu45du6L9cbB5MLOfOXtK_QKUb6YO3mA&oe=6B27BFDD"
+          curl -fL -o parceiros/walisson-post1.jpg "https://scontent-gig4-2.cdninstagram.com/v/t51.71878-15/958216972_1157661186875716_7052747532235620497_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=_Be2X64zyOwQ7kNvwFRBNdU&_nc_oc=Adpu9vx9I06kVxlExf-B3WUQrJL70Sm9bUU9tYABqCgaMVOtDtnWxBUVJKWaxklg5HCpL7eOImppaY6lwwDHMAkr&_nc_zt=23&_nc_ht=scontent-gig4-2.cdninstagram.com&_nc_gid=rhQOkr5Js5Ysf0CBvNUrow&_nc_ss=7b789&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQX08XzDWGUKUX4HpALRMYtem4ZGzyVFAg7FwNPfTb6-ew&oe=6B27AEDF"
+          curl -fL -o parceiros/walisson-post2.jpg "https://scontent-gig4-2.cdninstagram.com/v/t51.71878-15/958331146_2207614010147092_5715141833830309362_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=Sz7NnI0AKwwQ7kNvwHuQuHh&_nc_oc=Adpg8kc0ItMQIA3R2wgq_Ecyuh0j5-Ni4SooW6C0nOSDj1cGwb_0Bv42vaHSs3OOzXHcJVHDnNKmpTXoOFIU8eGM&_nc_zt=23&_nc_ht=scontent-gig4-2.cdninstagram.com&_nc_gid=rhQOkr5Js5Ysf0CBvNUrow&_nc_ss=7b789&_nc_ct=FQQ1Ciw8FQoVCgAAAA&oh=00_AQXIV3okUbanKc1ex3qdaLlfdlTyiRjX2bTLQAI0WXh9kQ&oe=6B27D63F"
+          curl -fL -o parceiros/walisson-post3.jpg "https://scontent-gig4-1.cdninstagram.com/v/t51.71878-15/953656062_1210357224970765_2005657601117073216_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=5hxy68-8Ki0Q7kNvwGjmTKE&_nc_oc=Adq8OKX6pVxcrwNg3rPyBGXBz0XRFIDAJF_0rCxtyQqex6zf4DPhikQMvZht77Y9T2Sed0zMk9g2VifmyCblnpkb&_nc_zt=23&_nc_ht=scontent-gig4-1.cdninstagram.com&_nc_gid=rhQOkr5Js5Ysf0CBvNUrow&_nc_ss=7b789&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQX83ggsrX6WPNIs-Q5LN08tF0TpgMQX6BEVVg0glN58iA&oe=6B27DE16"
+          file parceiros/walisson.jpg parceiros/walisson-post1.jpg parceiros/walisson-post2.jpg parceiros/walisson-post3.jpg
+      - name: Aplicar card, automático, pontuação e textos
+        run: |
+          python3 - <<'PY'
+          import json, os, re, shutil
+          from pathlib import Path
+          # ---------- parceiros/index.html ----------
+          p = Path('parceiros/index.html')
+          s = p.read_text(encoding='utf-8')
+          def troca(old, new, obrigatorio=True):
+              global s
+              if s.count(old) != 1:
+                  if obrigatorio:
+                      raise SystemExit('ancora nao encontrada ou repetida: ' + old[:90])
+                  print('aviso, ancora ausente:', old[:60])
+                  return
+              s = s.replace(old, new)
+          troca('<div class="foto" role="img" aria-label="Walisson Alves, da W&E Eventos">W</div>', '<div class="foto"><img src="walisson.jpg" alt="Foto de perfil de Walisson Alves, da W&amp;W Eventos, no Instagram" width="150" height="150" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block"></div>')
+          contato = '<p class="insta"><a href="https://www.instagram.com/wweventoseventos/" target="_blank" rel="noopener">@wweventoseventos no Instagram</a></p>'
+          troca(contato, '<p class="contato"><a class="zap" href="https://wa.me/5531999577949" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>\n        ' + contato)
+          protege = '<div class="protege"><span class="rotulo">Por que sou amigo e parceiro de Alma</span><p>“Simples, Alma é parceiro, amigo, confiável e transparente com todos.”</p></div>'
+          posts_html = '''<details class="saber-mais"><summary>Saber mais</summary>
+          <p class="rotulo" style="margin-top:18px">Últimas publicações de @wweventoseventos no Instagram</p>
+          <div class="posts-ig" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:14px">
+          <a href="https://www.instagram.com/wweventoseventos/reel/Dg_RphYtsM4/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><img src="walisson-post1.jpg" alt="Miniatura da publicação de 15 de dezembro de @wweventoseventos" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block"><span style="display:block;margin-top:8px;font-size:.92rem;line-height:1.45">15 de dezembro · Último rack, partiu limpar e embalar — Monte Verde.</span></a>
+          <a href="https://www.instagram.com/wweventoseventos/reel/Dg6J4CWteBg/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><img src="walisson-post2.jpg" alt="Miniatura da publicação de 13 de dezembro de @wweventoseventos" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block"><span style="display:block;margin-top:8px;font-size:.92rem;line-height:1.45">13 de dezembro · Final da tarde a caminho da igreja com minha linda esposa.</span></a>
+          <a href="https://www.instagram.com/wweventoseventos/reel/DgyIaeltDP9/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><img src="walisson-post3.jpg" alt="Miniatura da publicação de 10 de dezembro de @wweventoseventos" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block"><span style="display:block;margin-top:8px;font-size:.92rem;line-height:1.45">10 de dezembro · Mais uma super produção: festa de confraternização do batalhão de choque de Belo Horizonte.</span></a>
+          </div></details>'''
+          troca(protege, protege + '\n        ' + posts_html)
+          # correcao leve de pontuacao, sem trocar as palavras dele
+          troca('“Pq eu acredito em pessoas no potencial delas e preciso estar bem para poder caminhar com elas até outros níveis.”', '“Porque eu acredito em pessoas, no potencial delas, e preciso estar bem para poder caminhar com elas até outros níveis.”', obrigatorio=False)
+          troca('estruturas confiáveis e modernas para os nossos clientes', 'estruturas confiáveis e modernas, para os nossos clientes', obrigatorio=False)
+          s = s.replace('W&E EVENTOS', 'W&amp;W EVENTOS')
+          js = '''<script>
+          (function(){
+            var meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+            function dataFmt(iso){var d=(iso||'').split('-');if(d.length!==3)return '';return parseInt(d[2],10)+' de '+meses[parseInt(d[1],10)-1];}
+            fetch('dados.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(dados){
+              var parceiros=dados.parceiros||{};
+              Object.keys(parceiros).forEach(function(id){
+                var d=parceiros[id];
+                var link=document.querySelector('a[href*="instagram.com/'+d.instagram+'"]');
+                var card=link?link.closest('article'):null;
+                if(!card)return;
+                var foto=card.querySelector('.foto img');
+                if(foto&&d.foto)foto.src=d.foto;
+                var zap=card.querySelector('.zap');
+                if(zap&&d.whatsapp)zap.href='https://wa.me/'+d.whatsapp;
+                var caixa=card.querySelector('.posts-ig');
+                if(caixa&&d.posts&&d.posts.length){
+                  caixa.innerHTML='';
+                  d.posts.forEach(function(post){
+                    var a=document.createElement('a');
+                    a.href=post.link;a.target='_blank';a.rel='noopener';
+                    a.style.cssText='text-decoration:none;color:inherit';
+                    var img=document.createElement('img');
+                    img.src=post.miniatura;img.loading='lazy';
+                    img.alt='Miniatura de publicação de @'+d.instagram;
+                    img.style.cssText='width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block';
+                    var span=document.createElement('span');
+                    span.style.cssText='display:block;margin-top:8px;font-size:.92rem;line-height:1.45';
+                    span.textContent=(dataFmt(post.data)?dataFmt(post.data)+' · ':'')+(post.legenda||'');
+                    a.appendChild(img);a.appendChild(span);caixa.appendChild(a);
+                  });
+                }
+              });
+            }).catch(function(){/* sem dados.json, fica o conteudo estatico */});
+          })();
+          </script>
+          '''
+          troca('</body>', js + '</body>')
+          p.write_text(s, encoding='utf-8')
+          # ---------- parceiros.json e dados.json ----------
+          parceiros = [{"id":"walisson-alves","nome":"Walisson Alves","instagram":"wweventoseventos","whatsapp":"5531999577949","foto":"walisson.jpg","prefixo_posts":"walisson-post"}]
+          Path('parceiros/parceiros.json').write_text(json.dumps(parceiros, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          dados = {"atualizado_em":"2026-12-15T23:31:00-03:00","parceiros":{"walisson-alves":{"nome":"Walisson Alves","instagram":"wweventoseventos","whatsapp":"5531999577949","foto":"walisson.jpg","posts":[{"link":"https://www.instagram.com/wweventoseventos/reel/Dg_RphYtsM4/","miniatura":"walisson-post1.jpg","legenda":"Último rack, partiu limpar e embalar — Monte Verde.","data":"2026-12-15"},{"link":"https://www.instagram.com/wweventoseventos/reel/Dg6J4CWteBg/","miniatura":"walisson-post2.jpg","legenda":"Final da tarde a caminho da igreja com minha linda esposa.","data":"2026-12-13"},{"link":"https://www.instagram.com/wweventoseventos/reel/DgyIaeltDP9/","miniatura":"walisson-post3.jpg","legenda":"Mais uma super produção: festa de confraternização do batalhão de choque de Belo Horizonte.","data":"2026-12-10"}]}}}
+          Path('parceiros/dados.json').write_text(json.dumps(dados, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          # ---------- script do automatico ----------
+          Path('scripts').mkdir(exist_ok=True)
+          script = r'''# Atualiza foto e 3 ultimas publicacoes dos parceiros a partir do Instagram publico.
+          # Script simples, sem IA e sem custo: roda no GitHub Actions (gratis).
+          # Se o Instagram falhar para um parceiro, mantem o conteudo atual dele.
+          import json, re, sys, time, urllib.request
+          from datetime import datetime, timezone, timedelta
+          from pathlib import Path
+          RAIZ = Path(__file__).resolve().parent.parent
+          PASTA = RAIZ / 'parceiros'
+          CABECALHOS = {
+              'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+              'Accept': '*/*',
+              'Accept-Language': 'pt-BR,pt;q=0.9',
+              'X-IG-App-ID': '936619743392459',
+              'X-Requested-With': 'XMLHttpRequest',
+          }
+          def baixar(url, destino):
+              req = urllib.request.Request(url, headers=CABECALHOS)
+              with urllib.request.urlopen(req, timeout=25) as r:
+                  conteudo = r.read()
+              if len(conteudo) < 500 or len(conteudo) > 3000000:
+                  raise ValueError('imagem com tamanho inesperado: %d bytes' % len(conteudo))
+              if not (conteudo[:3] == b'\xff\xd8\xff' or conteudo[:8] == b'\x89PNG\r\n\x1a\n'):
+                  raise ValueError('arquivo baixado nao e JPEG nem PNG')
+              if destino.exists() and destino.read_bytes() == conteudo:
+                  return False
+              destino.write_bytes(conteudo)
+              return True
+          def legenda_curta(texto):
+              linhas = [l.strip() for l in (texto or '').splitlines() if l.strip()]
+              leg = linhas[0] if linhas else ''
+              leg = re.sub(r'\s+', ' ', leg)
+              leg = re.sub(r',(?=\S)', ', ', leg)
+              if len(leg) > 140:
+                  leg = leg[:137].rsplit(' ', 1)[0] + '…'
+              if leg:
+                  leg = leg[0].upper() + leg[1:]
+                  if leg[-1] not in '.!?…':
+                      leg += '.'
+              return leg
+          def buscar(parceiro):
+              usuario = parceiro['instagram']
+              url = 'https://www.instagram.com/api/v1/users/web_profile_info/?username=' + usuario
+              req = urllib.request.Request(url, headers=CABECALHOS)
+              with urllib.request.urlopen(req, timeout=25) as r:
+                  dados = json.loads(r.read().decode('utf-8'))
+              user = dados['data']['user']
+              foto_url = user.get('profile_pic_url_hd') or user['profile_pic_url']
+              baixar(foto_url, PASTA / parceiro['foto'])
+              posts = []
+              arestas = user['edge_owner_to_timeline_media']['edges'][:3]
+              for i, aresta in enumerate(arestas, 1):
+                  no = aresta['node']
+                  mini = '%s%d.jpg' % (parceiro['prefixo_posts'], i)
+                  baixar(no.get('display_url') or no['thumbnail_src'], PASTA / mini)
+                  legendas = no.get('edge_media_to_caption', {}).get('edges', [])
+                  texto = legendas[0]['node']['text'] if legendas else ''
+                  tipo = 'reel' if no.get('is_video') else 'p'
+                  data = datetime.fromtimestamp(no['taken_at_timestamp'], timezone(timedelta(hours=-3))).date().isoformat()
+                  posts.append({'link': 'https://www.instagram.com/%s/%s/%s/' % (usuario, tipo, no['shortcode']), 'miniatura': mini, 'legenda': legenda_curta(texto), 'data': data})
+              return {'nome': parceiro['nome'], 'instagram': usuario, 'whatsapp': parceiro.get('whatsapp', ''), 'foto': parceiro['foto'], 'posts': posts}
+          def main():
+              parceiros = json.loads((PASTA / 'parceiros.json').read_text(encoding='utf-8'))
+              caminho = PASTA / 'dados.json'
+              atual = {}
+              if caminho.exists():
+                  try:
+                      atual = json.loads(caminho.read_text(encoding='utf-8'))
+                  except Exception:
+                      atual = {}
+              anteriores = atual.get('parceiros', {})
+              novos = {}
+              for parceiro in parceiros:
+                  try:
+                      novos[parceiro['id']] = buscar(parceiro)
+                      print('ok:', parceiro['id'])
+                  except Exception as e:
+                      print('::warning::Instagram falhou para %s (%s); mantendo conteudo atual.' % (parceiro['id'], e))
+                      if parceiro['id'] in anteriores:
+                          novos[parceiro['id']] = anteriores[parceiro['id']]
+                  time.sleep(2)
+              if novos == anteriores:
+                  print('sem mudancas em dados.json')
+                  return 0
+              saida = {'atualizado_em': datetime.now(timezone(timedelta(hours=-3))).isoformat(timespec='seconds'), 'parceiros': novos}
+              caminho.write_text(json.dumps(saida, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+              print('dados.json atualizado')
+              return 0
+          if __name__ == '__main__':
+              sys.exit(main())
+          '''
+          Path('scripts/atualizar-parceiros.py').write_text(script, encoding='utf-8')
+          # ---------- workflow do automatico ----------
+          wf = '''name: Atualizar parceiros (Instagram)
+          on:
+            schedule:
+              - cron: '0 11 * * *' # 08:00 America/Sao_Paulo
+            workflow_dispatch:
+          permissions:
+            contents: write
+            actions: write
+          concurrency:
+            group: atualizar-parceiros
+            cancel-in-progress: false
+          jobs:
+            atualizar:
+              runs-on: ubuntu-latest
+              steps:
+                - uses: actions/checkout@v4
+                - name: Buscar foto e publicacoes no Instagram
+                  run: python3 scripts/atualizar-parceiros.py
+                - name: Commitar se mudou
+                  id: commit
+                  run: |
+                    git config user.name "github-actions[bot]"
+                    git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                    git add parceiros
+                    if git diff --cached --quiet; then
+                      echo "mudou=false" >> "$GITHUB_OUTPUT"
+                      echo "Nada mudou."
+                    else
+                      git commit -m "Parceiros: atualizacao automatica do Instagram"
+                      git push
+                      echo "mudou=true" >> "$GITHUB_OUTPUT"
+                    fi
+                - name: Publicar o site
+                  if: steps.commit.outputs.mudou == 'true'
+                  env:
+                    GH_TOKEN: __TOKEN__
+                  run: gh workflow run publicar.yml --ref main
+          '''
+          wf = wf.replace('__TOKEN__', chr(36) + '{{ github.token }}')
+          Path('.github/workflows/atualizar-parceiros.yml').write_text(wf, encoding='utf-8')
+          # ---------- 5 textos de eventos -> posts.py ----------
+          datas = {'seguro-para-quem-trabalha-com-eventos':'2026-12-16','produtor-de-eventos-autonomo-protecao':'2026-12-17','cenografia-e-montagem-risco':'2026-12-18','empresa-de-eventos-socios':'2026-12-19','comunicacao-visual-equipe-protecao':'2026-12-20'}
+          def limpar(t):
+              t = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', t)
+              t = t.replace('**', '').replace('__', '')
+              return re.sub(r'\s+', ' ', t).strip()
+          def converter(caminho):
+              texto = caminho.read_text(encoding='utf-8')
+              m = re.match(r'---\n(.*?)\n---\n(.*)', texto, re.S)
+              meta = {}
+              for linha in m.group(1).splitlines():
+                  if ':' in linha:
+                      k, v = linha.split(':', 1)
+                      meta[k.strip()] = v.strip().strip('"')
+              slug = meta['slug']
+              tags = [t.strip() for t in meta.get('tags', '').strip('[]').split(',') if t.strip()]
+              corpo, faq, modo_faq, pergunta, itens = [], [], False, None, []
+              def fechar_lista():
+                  nonlocal itens
+                  if itens:
+                      corpo.append(('ul', itens))
+                      itens = []
+              for bloco in re.split(r'\n\s*\n', m.group(2).strip()):
+                  b = bloco.strip()
+                  if not b or b.startswith('# '):
+                      continue
+                  if re.match(r'^\d+ de \w+ de \d{4} ·', b):
+                      continue
+                  if b.startswith('## '):
+                      fechar_lista()
+                      titulo = limpar(b[3:])
+                      if titulo.lower().startswith('perguntas frequentes'):
+                          modo_faq = True
+                      else:
+                          modo_faq = False
+                          corpo.append(('h2', titulo))
+                      continue
+                  if b.startswith('### '):
+                      fechar_lista()
+                      pergunta = limpar(b[4:])
+                      continue
+                  linhas = [l.strip() for l in b.splitlines() if l.strip()]
+                  if all(l.startswith('- ') for l in linhas):
+                      itens.extend(limpar(l[2:]) for l in linhas)
+                      continue
+                  fechar_lista()
+                  txt = limpar(' '.join(linhas))
+                  if txt.startswith('Conteúdo educativo'):
+                      corpo.append(('p', txt))
+                  elif modo_faq and pergunta:
+                      faq.append((pergunta, txt))
+                      pergunta = None
+                  elif b.startswith('> '):
+                      corpo.append(('q', limpar(b[2:])))
+                  else:
+                      corpo.append(('p', txt))
+              fechar_lista()
+              return slug, meta, tags, corpo, faq
+          posts_path = Path('posts.py')
+          posts = posts_path.read_text(encoding='utf-8')
+          entradas = []
+          for slug, data in datas.items():
+              if 'slug="' + slug + '"' in posts:
+                  print('ja existe, pulando', slug)
+                  continue
+              s2, meta, tags, corpo, faq = converter(Path('textos-temp') / (slug + '.md'))
+              assert s2 == slug, (s2, slug)
+              assert corpo and faq, slug
+              entradas.append('dict(slug=%s, date=%s, time="07:30",\n title=%s,\n lead=%s,\n description=%s,\n tags=%s,\n body=%r,\n faq=%r),' % (json.dumps(slug, ensure_ascii=False), json.dumps(data), json.dumps(meta['title'], ensure_ascii=False), json.dumps(meta['lead'], ensure_ascii=False), json.dumps(meta['description'], ensure_ascii=False), json.dumps(tags, ensure_ascii=False), corpo, faq))
+          if entradas:
+              base = posts.rstrip()
+              assert base.endswith(']'), 'posts.py nao termina com ]'
+              posts = base[:-1].rstrip() + '\n' + '\n'.join(entradas) + '\n]\n'
+              compile(posts, 'posts.py', 'exec')
+              posts_path.write_text(posts, encoding='utf-8')
+              print('posts adicionados:', len(entradas))
+          # ---------- limpeza ----------
+          shutil.rmtree('textos-temp', ignore_errors=True)
+          for f in ['.github/workflows/baixar-imagens-walisson.yml', '.github/workflows/setup-parceiros.yml']:
+              if os.path.exists(f):
+                  os.remove(f)
+          print('setup concluido')
+          PY
+      - name: Commitar tudo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- parceiros scripts .github posts.py textos-temp
+          git status --short
+          git commit -m "Parceiros: card do Walisson, atualização automática e 5 textos de eventos agendados"
+          git push
