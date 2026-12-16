@@ -1,0 +1,146 @@
+name: Converte Caderno temp
+
+on:
+  push:
+    paths:
+      - '.github/workflows/converte-caderno-temp.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  converte:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Converter textos temporarios para posts.py
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, re, shutil
+          HORAS = {
+           '2026-12-17-doacao-em-vida-x-inventario-qual-sai-mais-barato-de-itcmd.md': '12:00',
+           '2026-12-17-imposto-sobre-doacao-quanto-e-e-quem-paga.md': '18:00',
+           '2026-12-18-o-que-o-seguro-de-vida-cobre.md': '12:00',
+           '2026-12-18-seguro-de-vida-resgatavel-qual-o-melhor.md': '18:00',
+           '2026-12-19-onde-fazer-seguro-de-vida-corretora-banco-ou-seguradora.md': '12:00',
+           '2026-12-19-quando-o-beneficiario-do-seguro-de-vida-morre.md': '18:00',
+           '2026-12-20-seguro-de-vida-em-grupo-o-que-e-e-para-quem-vale.md': '12:00',
+           '2026-12-20-seguro-empresarial-o-que-cobre-e-quanto-custa.md': '18:00',
+          }
+          def clean(s):
+              s = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', s)
+              s = re.sub(r'\*\*(.+?)\*\*', r'\1', s)
+              s = re.sub(r'__(.+?)__', r'\1', s)
+              s = s.replace('`', '').replace('**', '')
+              return re.sub(r'\s+', ' ', s).strip()
+          def units(md):
+              out = []; para = []; lst = []
+              def flush_para():
+                  nonlocal para
+                  if para: out.append(('p', ' '.join(para))); para = []
+              def flush_list():
+                  nonlocal lst
+                  if lst: out.append(('ul', lst)); lst = []
+              for raw in md.splitlines():
+                  line = raw.strip()
+                  if not line:
+                      flush_para(); flush_list(); continue
+                  if len(line) >= 3 and set(line) <= set('-*_'):
+                      flush_para(); flush_list(); continue
+                  m = re.match(r'^(#{1,6})\s+(.*)$', line)
+                  if m:
+                      flush_para(); flush_list(); out.append(('h' + str(len(m.group(1))), m.group(2).strip())); continue
+                  m = re.match(r'^(?:[-*+]|\d+[.)])\s+(.*)$', line)
+                  if m:
+                      flush_para(); lst.append(m.group(1).strip()); continue
+                  if line.startswith('>'):
+                      flush_para(); flush_list(); out.append(('q', line.lstrip('> ').strip())); continue
+                  if lst:
+                      lst[-1] = lst[-1] + ' ' + line; continue
+                  para.append(line)
+              flush_para(); flush_list(); return out
+          files = sorted(glob.glob('textos-temp/*.md'))
+          assert len(files) == 8, files
+          posts = open('posts.py', encoding='utf-8').read()
+          entries = []
+          for path in files:
+              name = os.path.basename(path)
+              assert name in HORAS, name
+              text = open(path, encoding='utf-8').read()
+              m = re.match(r'---\s*\n(.*?)\n---\s*\n(.*)', text, re.S)
+              assert m, name
+              meta = {}
+              for line in m.group(1).splitlines():
+                  if ':' in line:
+                      k, v = line.split(':', 1); meta[k.strip()] = v.strip().strip('"').strip("'")
+              slug = meta.get('slug') or name[11:-3]
+              date = meta.get('date') or name[:10]
+              assert date == name[:10], (name, date)
+              assert slug == name[11:-3], (name, slug)
+              assert 'slug="' + slug + '"' not in posts, slug
+              title = meta['title']; desc = meta.get('description') or meta.get('lead') or title
+              raw_tags = meta.get('keywords') or meta.get('tags') or ''
+              tags = [t.strip().strip('[]').strip('"').strip("'").strip() for t in raw_tags.split(',')]
+              tags = [t for t in tags if t]
+              body = []; faq = []; in_faq = False; q = None; a = []
+              def flush():
+                  nonlocal q, a
+                  if q: faq.append((q, ' '.join(a).strip()))
+                  q = None; a = []
+              for kind, val in units(m.group(2)):
+                  if kind == 'h1': continue
+                  if kind.startswith('h'):
+                      txt = clean(val)
+                      if txt.lower().startswith('perguntas frequentes'):
+                          in_faq = True; continue
+                      if in_faq and kind in ('h3', 'h4'):
+                          flush(); q = txt; continue
+                      flush(); in_faq = False; body.append(('h2', txt)); continue
+                  if kind == 'ul':
+                      items = [clean(x) for x in val]
+                      if in_faq and q: a.extend(items)
+                      else: body.append(('ul', items))
+                      continue
+                  txt = clean(val)
+                  if not txt: continue
+                  if re.match(r'^\d{2}/\d{2}/\d{4}\s*·', txt): continue
+                  if 'Guilherme Maia' in txt and len(txt) < 90 and '·' in txt: continue
+                  if txt.startswith('Conteúdo educativo'):
+                      flush(); in_faq = False; body.append(('p', txt)); continue
+                  if in_faq and q:
+                      a.append(txt); continue
+                  if kind == 'q' or txt.startswith('E você:'):
+                      body.append(('q', txt))
+                  else:
+                      body.append(('p', txt))
+              flush()
+              assert title and desc and tags and len(body) >= 5 and len(faq) >= 2, (name, len(body), len(faq), tags)
+              assert all(ans for _, ans in faq), name
+              print(name, slug, date, HORAS[name], 'body', len(body), 'faq', len(faq))
+              jd = lambda x: json.dumps(x, ensure_ascii=False)
+              entries.append(f"dict(slug={jd(slug)}, date={jd(date)}, time={jd(HORAS[name])},\n title={jd(title)},\n lead={jd(desc)},\n description={jd(desc)},\n tags={jd(tags)},\n body={body!r},\n faq={faq!r}),\n")
+          assert posts.rstrip().endswith(']')
+          idx = posts.rstrip().rfind('\n]')
+          new = posts.rstrip()[:idx+1] + ''.join(entries) + ']\n'
+          ns = {}; exec(new, ns); allposts = ns['POSTS']
+          from collections import Counter
+          slots = Counter((p['date'], p['time']) for p in allposts)
+          for name, hora in HORAS.items():
+              assert slots[(name[:10], hora)] == 1, (name, hora, slots[(name[:10], hora)])
+          open('posts.py', 'w', encoding='utf-8').write(new)
+          pub = open('.github/workflows/publicar.yml', encoding='utf-8').read()
+          if '"5 15 * * *"' not in pub:
+              pub = pub.replace('    - cron: "35 12 * * *"\n', '    - cron: "35 12 * * *"\n    - cron: "5 15 * * *"\n')
+              pub = pub.replace('07:35, 09:35, 17:35 e 18:05', '07:35, 09:35, 12:05, 17:35 e 18:05')
+              assert '"5 15 * * *"' in pub
+              open('.github/workflows/publicar.yml', 'w', encoding='utf-8').write(pub)
+          shutil.rmtree('textos-temp')
+          print('OK', len(entries))
+          PY
+      - name: Commitar conversao e limpeza
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- posts.py .github/workflows/publicar.yml textos-temp
+          git commit -m "Agendar textos do Caderno 17-20/12 as 12:00 e 18:00"
+          git push
