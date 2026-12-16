@@ -84,7 +84,7 @@ jobs:
               tags = [t for t in tags if t]
               body = []; faq = []; in_faq = False; q = None; a = []
               def flush():
-                  nonlocal q, a
+                  global q, a
                   if q: faq.append((q, ' '.join(a).strip()))
                   q = None; a = []
               for kind, val in units(m.group(2)):
