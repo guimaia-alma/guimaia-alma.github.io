@@ -1,0 +1,26 @@
+name: tmp-limpar-byline
+on:
+  push:
+    branches: [tmp-limpar-byline]
+    paths: ['.github/workflows/tmp-limpar-byline.yml']
+permissions:
+  contents: write
+jobs:
+  limpar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          p=Path('posts.py');s=p.read_text(encoding='utf-8')
+          novo,n=re.subn(r'  \("p", "1[56] de dezembro de 2026 \u00b7 Guilherme Maia"\),\n','',s)
+          print('removidas',n);assert n==4,n
+          p.write_text(novo,encoding='utf-8')
+          PY
+          git config user.name "guimaia-alma"
+          git config user.email "guipinheiromaia@gmail.com"
+          git add posts.py
+          git commit -m "Caderno: remover byline duplicada dos textos de 15 e 16/12"
+          git push origin HEAD:tmp-limpar-byline
