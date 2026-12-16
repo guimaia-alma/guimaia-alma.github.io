@@ -1,0 +1,37 @@
+name: Atualizar parceiros (Instagram)
+on:
+  schedule:
+    - cron: '0 11 * * *' # 08:00 America/Sao_Paulo
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: atualizar-parceiros
+  cancel-in-progress: false
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar foto e publicações no Instagram
+        run: python3 scripts/atualizar-parceiros.py
+      - name: Commitar se mudou
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add parceiros
+          if git diff --cached --quiet; then
+            echo "mudou=false" >> "$GITHUB_OUTPUT"
+            echo "Nada mudou."
+          else
+            git commit -m "Parceiros: atualização automática do Instagram"
+            git push
+            echo "mudou=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publicar o site
+        if: steps.commit.outputs.mudou == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml --ref main
