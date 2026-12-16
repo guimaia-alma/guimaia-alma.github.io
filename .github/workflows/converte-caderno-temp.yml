@@ -141,6 +141,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- posts.py .github/workflows/publicar.yml textos-temp
+          git add -A -- posts.py textos-temp
           git commit -m "Agendar textos do Caderno 17-20/12 as 12:00 e 18:00"
           git push
