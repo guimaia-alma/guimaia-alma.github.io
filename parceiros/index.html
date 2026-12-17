@@ -407,6 +407,7 @@ footer .legal{align-self:end;text-align:right}
       <a href="https://www.facebook.com/profile.php?id=61595618797311" target="_blank" rel="noopener" aria-label="Facebook da Alma"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a><a href="https://www.youtube.com/@almaelegadofamiliar" target="_blank" rel="noopener" aria-label="YouTube da Alma"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6" width="19" height="12" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></a>
     </p>
     <nav aria-label="Navegação do rodapé">
+      <a  href="/privacidade/">Privacidade
       <a href="https://almaelegadofamiliar.com.br/">Início</a>
       <a href="https://almaelegadofamiliar.com.br/caderno/">Caderno</a>
       <a href="https://almaelegadofamiliar.com.br/parceiros/">Amigos e Parceiros de Alma</a>
@@ -453,6 +454,13 @@ footer .legal{align-self:end;text-align:right}
     });
   }).catch(function(){/* sem dados.json, fica o conteudo estatico */});
 })();
+</script>
+<div id="aviso-cookies" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:760px;margin:0 auto;background:#16264d;color:#efe7d8;border:1px solid rgba(196,154,67,.55);border-radius:14px;padding:14px 16px;font:400 14px/1.55 Montserrat,system-ui,sans-serif;box-shadow:0 12px 32px rgba(10,18,38,.35)">
+  <p style="margin:0 0 10px">Usamos cookies essenciais ao funcionamento do site e cookies de medição de audiência (Google Analytics) para entender quais conteúdos ajudam mais pessoas. Você pode bloquear os cookies de medição nas configurações do seu navegador. Ao continuar navegando, você concorda com esse uso. <a href="/privacidade/" style="color:#c49a43">Privacidade</a></p>
+  <button id="aviso-cookies-entendi" type="button" style="background:#c49a43;color:#16264d;border:0;border-radius:999px;padding:8px 18px;font:600 14px Montserrat,system-ui,sans-serif;cursor:pointer">Entendi</button>
+</div>
+<script>
+(function(){try{if(localStorage.getItem('alma-cookies-entendi')==='1')return;}catch(e){}var a=document.getElementById('aviso-cookies');a.hidden=false;document.getElementById('aviso-cookies-entendi').addEventListener('click',function(){try{localStorage.setItem('alma-cookies-entendi','1');}catch(e){}a.hidden=true;});})();
 </script>
 </body>
 </html>
