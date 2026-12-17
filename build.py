@@ -96,7 +96,8 @@ def pagina(titulo, descricao, url, corpo, jsonld, defs, logo, og_tipo="website")
 <header><a href="{SITE}/" aria-label="Alma, página inicial">{logo}</a><nav><a href="{SITE}/caderno/">Caderno</a><a href="https://almaelegadofamiliar.com.br/parceiros/">Amigos e Parceiros</a><a href="https://www.instagram.com/almaelegadofamiliar/" target="_blank" rel="noopener">Instagram</a><a href="https://ig.me/m/almaelegadofamiliar" target="_blank" rel="noopener">Direct</a><a href="{SITE}/#agendar">Agendar</a></nav></header>
 {corpo}
 <footer><p>Alma Corretora de Seguros e Legado Familiar Ltda · CNPJ 64.154.117/0001-02 · Registro SUSEP 252176186<br>Responsável técnico: Guilherme Pinheiro Maia · SUSEP 251175815 · Belo Horizonte, MG · atendimento em todo o Brasil<br>{e(CFG["EMAIL"])} · <a href="https://www.instagram.com/almaelegadofamiliar/">@almaelegadofamiliar</a></p>
-<p>Conteúdo educativo; não constitui recomendação de investimento nem orientação jurídica ou tributária. A aceitação do seguro está sujeita à análise do risco.</p><p style="margin-top:18px">Nos siga nas redes sociais</p><p style="display:flex;gap:16px;margin-top:8px;align-items:center"><a href="https://www.instagram.com/almaelegadofamiliar/" target="_blank" rel="noopener" aria-label="Instagram da Alma"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.threads.net/@almaelegadofamiliar" target="_blank" rel="noopener" aria-label="Threads da Alma"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><circle cx="12" cy="12" r="3.4"/><path d="M15.4 9.5v4.2a2.3 2.3 0 0 0 4.6 0V12"/></svg></a><a href="https://www.facebook.com/profile.php?id=61595618797311" target="_blank" rel="noopener" aria-label="Facebook da Alma"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a><a href="https://www.youtube.com/@almaelegadofamiliar" target="_blank" rel="noopener" aria-label="YouTube da Alma"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6" width="19" height="12" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></a></p></footer>
+<p>Conteúdo educativo; não constitui recomendação de investimento nem orientação jurídica ou tributária. A aceitação do seguro está sujeita à análise do risco.</p><p style="margin-top:18px">Nos siga nas redes sociais</p><p style="display:flex;gap:16px;margin-top:8px;align-items:center"><a href="https://www.instagram.com/almaelegadofamiliar/" target="_blank" rel="noopener" aria-label="Instagram da Alma"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.threads.net/@almaelegadofamiliar" target="_blank" rel="noopener" aria-label="Threads da Alma"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><circle cx="12" cy="12" r="3.4"/><path d="M15.4 9.5v4.2a2.3 2.3 0 0 0 4.6 0V12"/></svg></a><a href="https://www.facebook.com/profile.php?id=61595618797311" target="_blank" rel="noopener" aria-label="Facebook da Alma"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a><a href="https://www.youtube.com/@almaelegadofamiliar" target="_blank" rel="noopener" aria-label="YouTube da Alma"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6" width="19" height="12" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></a></p>
+<p><a     href="/privacidade/">Privacidade</a></p></footer>
 </body></html>"""
 
 def main():
@@ -172,3 +173,25 @@ if os.path.exists(os.path.join(AQUI, "parceiros")):
     
 open(os.path.join(DIST, "CNAME"), "w").write("almaelegadofamiliar.com.br\n")
 
+# Aviso de cookies nas páginas do Caderno, /privacidade/ no sitemap e cópia de privacidade/ para dist/
+AVISO_COOKIES = """<div id="aviso-cookies" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:760px;margin:0 auto;background:#16264d;color:#efe7d8;border:1px solid rgba(196,154,67,.55);border-radius:14px;padding:14px 16px;font:400 14px/1.55 Montserrat,system-ui,sans-serif;box-shadow:0 12px 32px rgba(10,18,38,.35)">
+  <p style="margin:0 0 10px">Usamos cookies essenciais ao funcionamento do site e cookies de medição de audiência (Google Analytics) para entender quais conteúdos ajudam mais pessoas. Você pode bloquear os cookies de medição nas configurações do seu navegador. Ao continuar navegando, você concorda com esse uso. <a href="/privacidade/" style="color:#c49a43">Privacidade</a></p>
+  <button id="aviso-cookies-entendi" type="button" style="background:#c49a43;color:#16264d;border:0;border-radius:999px;padding:8px 18px;font:600 14px Montserrat,system-ui,sans-serif;cursor:pointer">Entendi</button>
+</div>
+<script>
+(function(){try{if(localStorage.getItem('alma-cookies-entendi')==='1')return;}catch(e){}var a=document.getElementById('aviso-cookies');a.hidden=false;document.getElementById('aviso-cookies-entendi').addEventListener('click',function(){try{localStorage.setItem('alma-cookies-entendi','1');}catch(e){}a.hidden=true;});})();
+</script>
+"""
+for _raiz, _pastas, _arquivos in os.walk(os.path.join(DIST, "caderno")):
+    for _nome in _arquivos:
+        if _nome == "index.html":
+            _caminho = os.path.join(_raiz, _nome)
+            _pagina = open(_caminho, encoding="utf-8").read()
+            if "aviso-cookies" not in _pagina:
+                open(_caminho, "w", encoding="utf-8").write(_pagina.replace("</body>", AVISO_COOKIES + "</body>", 1))
+_sitemap = os.path.join(DIST, "sitemap.xml")
+_xml = open(_sitemap, encoding="utf-8").read()
+if "/privacidade/" not in _xml:
+    open(_sitemap, "w", encoding="utf-8").write(_xml.replace("</urlset>", f"<url><loc>{SITE}/privacidade/</loc><lastmod>{AGORA.date().isoformat()}</lastmod></url>\n</urlset>"))
+if os.path.exists(os.path.join(AQUI, "privacidade")):
+    shutil.copytree(os.path.join(AQUI, "privacidade"), os.path.join(DIST, "privacidade"))
